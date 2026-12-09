@@ -1,9 +1,9 @@
 cask "better-kumo-desktop" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.3.6"
-  sha256 arm:   "2d9201bb66cb06ceb15433e74dff3ca0dda1a8cfd48cf49787d58b8c7ab854f9",
-         intel: "6293e7934b023da4576466b64228652538f18f581bcf3bedfe72f75fa6e04cdd"
+  version "0.3.7"
+  sha256 arm:   "81e1aa5f05f81a39486fb5fa42ad0e934357e5499ce85e43b354c79bc65ea751",
+         intel: "fe6cefb4e4a0329e7cf4e506fb10038d32ca90c77a85225b0a60de9743cafac4"
 
   url "https://github.com/IgorKravtsov/better-kumo-app/releases/download/v#{version}/Better-Kumo-Desktop-macOS-#{arch}-#{version}.zip"
   name "Better Kumo Desktop"
@@ -17,8 +17,9 @@ cask "better-kumo-desktop" do
 
   depends_on macos: :ventura
 
-  app "Kumo.app"
-  # Kumo.app/Contents/MacOS/kumo-mcp is not linked onto the PATH: the better-kumo cask already links
+  # Finder shows the file's name; the zip keeps Kumo.app for Kumos up to 0.3.6 to update from.
+  app "Kumo.app", target: "Better Kumo Desktop.app"
+  # The app's Contents/MacOS/kumo-mcp is not linked onto the PATH: the better-kumo cask already links
   # one, and Homebrew refuses a second; Kumo's Settings sets agents up with the full path.
 
   uninstall quit: "com.igorkravtsov.kumo"
