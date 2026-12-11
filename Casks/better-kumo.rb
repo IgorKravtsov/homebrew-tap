@@ -1,9 +1,9 @@
 cask "better-kumo" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.3.8"
-  sha256 arm:   "d18ba9f3e02c99514cd2c16eb8304074d03d24d85fc4ab3ba38395ef15e4bad8",
-         intel: "9d9a7a466824a31448c5b0b7409800756d159f8ccfaccd3013aa11cf919fb8d8"
+  version "0.3.9"
+  sha256 arm:   "8cb4724027dc7d50ea6fd4639e37e9bbe31231586c4c3dc602c4cf864cb83364",
+         intel: "31c4460ba72fd03f602559b9920bdd834d57fcb8537c6f4bc525d97442845c45"
 
   url "https://github.com/IgorKravtsov/better-kumo-app/releases/download/v#{version}/Better-Kumo-macOS-#{arch}-#{version}.zip"
   name "Better Kumo"
